@@ -50,5 +50,6 @@
   "safety.report.priorityBody": "SAFE-4",
   "safety.suspension.suspendedBody": "Spec 11.3",
   "safety.suspension.bannedBody": "Spec 11.3",
-  "safety.suspension.appealFormSubtitle": "Spec 11.3"
+  "safety.suspension.appealFormSubtitle": "Spec 11.3",
+  "settings.account.deleteRetentionNotice": "REC-6"
 }

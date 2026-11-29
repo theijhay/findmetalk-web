@@ -50,7 +50,8 @@
     "unknown": "Something went wrong. Please try again.",
     "auth": {
       "code_invalid": "That code is not valid or has expired. Check your email or ask for a new code.",
-      "session_expired": "Your session has expired. Please sign in again."
+      "session_expired": "Your session has expired. Please sign in again.",
+      "email_unavailable": "That email address cannot be used right now."
     },
     "consent": {
       "required": "Please confirm the community rules and recording notice before opening to talk.",
@@ -388,6 +389,20 @@
       "scenarioAppealReviewing": "Appeal status: reviewing",
       "scenarioAppealOverturned": "Appeal status: overturned (restored)",
       "scenarioAppealUpheld": "Appeal status: upheld (banned)"
+    },
+    "recentsSettings": {
+      "heading": "Recents and settings screens",
+      "description": "Private Recents list (callable only while open, max 50) and Settings covering privacy (API #18), notifications, audio devices, 6-language UI picker without losing your place, change email (API #47), sign out everywhere and account deletion with a 6-digit code (API #46).",
+      "scenarioLabel": "Recents or Settings state",
+      "scenarioRecentsReady": "Recents (open & not-open people)",
+      "scenarioRecentsEmpty": "Recents (empty)",
+      "scenarioRecentsHidden": "Recents (hidden in privacy settings)",
+      "scenarioRecentsLoading": "Recents (loading)",
+      "scenarioSettingsPrivacy": "Settings: Privacy & notifications",
+      "scenarioSettingsAudio": "Settings: Audio devices & noise",
+      "scenarioSettingsLanguage": "Settings: Language & appearance",
+      "scenarioSettingsAccountEmail": "Settings: Change email code",
+      "scenarioSettingsAccountDelete": "Settings: Delete account dialog"
     }
   },
   "cloud": {
@@ -820,6 +835,110 @@
         }
       },
       "signOutButton": "Sign out"
+    }
+  },
+  "recents": {
+    "title": "Recents",
+    "subtitle": "People you spoke with and chose to keep (newest first, up to {max}). You can only call someone while they are open.",
+    "viewerClosedTitle": "Turn on Open to talk to call",
+    "viewerClosedBody": "You can view your Recents anytime, and Call unlocks once Open to talk is switched on.",
+    "loadingLabel": "Loading your Recents list",
+    "errorTitle": "We could not load Recents right now.",
+    "errorBody": "Check your connection and try again.",
+    "hiddenTitle": "Recents are hidden",
+    "hiddenBody": "You turned on Hide Recents in Privacy settings. No new Recents are saved while this is on.",
+    "openPrivacySettings": "Open Privacy settings",
+    "emptyTitle": "No Recents yet",
+    "emptyBody": "After a good conversation, tap Talk again if you would like to keep someone here.",
+    "backToCloud": "Back to the cloud",
+    "statusOpen": "Open now",
+    "statusNotOpen": "Not open right now",
+    "lastTalked": "Last talked on {date}",
+    "callButton": "Call {name}",
+    "removeButton": "Remove",
+    "removeAria": "Remove {name} from Recents"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Control your privacy, audio, language and account.",
+    "sectionsAriaLabel": "Settings sections",
+    "tabs": {
+      "privacy": "Privacy",
+      "audio": "Audio",
+      "language": "Language",
+      "account": "Account"
+    },
+    "privacy": {
+      "heading": "Privacy",
+      "showCountryLabel": "Show my country",
+      "showCountryHint": "Off by default. Your country is never guessed from your IP address.",
+      "intentVisibilityLabel": "Who sees my intent",
+      "intentEveryone": "Everyone in the cloud",
+      "intentNobody": "Hidden",
+      "photoVisibilityLabel": "Profile photo visibility",
+      "photoCardOnly": "Profile card and incoming calls only",
+      "photoHidden": "Hidden (show illustrated avatar only)",
+      "hideRecentsLabel": "Hide Recents",
+      "hideRecentsHint": "When on, no new Recents are recorded and your Recents list stays empty."
+    },
+    "notifications": {
+      "heading": "Notifications",
+      "body": "{appName} sends no marketing notifications. You only hear or see an incoming call while the app is open and Open to talk is on."
+    },
+    "audio": {
+      "heading": "Audio",
+      "subtitle": "Pick your microphone and speaker for voice calls and Circles.",
+      "inputLabel": "Microphone",
+      "outputLabel": "Speaker or headphones",
+      "outputHint": "On iPhone Safari, output routing follows your device audio settings.",
+      "defaultMicOption": "System default microphone",
+      "defaultSpeakerOption": "System default speaker",
+      "noiseSuppressionLabel": "Noise suppression",
+      "noiseSuppressionHint": "Softens background noise such as fans or street sound during calls."
+    },
+    "language": {
+      "heading": "App language",
+      "subtitle": "Changes the interface language right away without losing your place.",
+      "groupAriaLabel": "Choose app language",
+      "updatedNotice": "Language set to {language}."
+    },
+    "appearance": {
+      "heading": "Appearance",
+      "subtitle": "Dark by default at night and light by day, or pick a fixed preference.",
+      "auto": "Auto (time of day)",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "account": {
+      "errorTitle": "Could not update account",
+      "changeEmailHeading": "Change email address",
+      "currentEmail": "Current email: {email}",
+      "newEmailLabel": "New email address",
+      "newEmailPlaceholder": "new.email@example.com",
+      "invalidEmailError": "Please enter a valid email address.",
+      "sendEmailCodeButton": "Send verification code",
+      "verifyEmailSubtitle": "Enter the 6-digit code sent to {email}. Your existing sessions stay signed in.",
+      "emailCodeLabel": "6-digit verification code",
+      "invalidCodeError": "Please enter all 6 digits of your code.",
+      "codeDigitAria": "Code digit {index} of {total}",
+      "confirmEmailButton": "Confirm new email",
+      "emailUpdatedStatus": "Your email address has been updated.",
+      "sessionsHeading": "Sessions",
+      "sessionsSubtitle": "Sign out of this device or revoke every active session across all devices.",
+      "signOutButton": "Sign out",
+      "signOutAllButton": "Sign out everywhere",
+      "signOutAllTitle": "Sign out of every device?",
+      "signOutAllDescription": "This ends all active sessions, including this one.",
+      "signOutAllBody": "You will need a new 6-digit email code the next time you sign in.",
+      "signOutAllConfirm": "Sign out everywhere",
+      "deleteHeading": "Delete account",
+      "deleteRetentionNotice": "Deleting your account removes your email, profile, photos, sessions, Recents and feedback immediately. Minimal anonymized safety records and recordings attached to an active report or legal hold are kept only as required.",
+      "deleteOpenButton": "Delete my account",
+      "deleteDialogTitle": "Delete your account permanently?",
+      "deleteDialogDescription": "This cannot be undone. Confirm with a 6-digit code sent to your email.",
+      "sendDeleteCodeButton": "Send deletion code",
+      "deleteCodeLabel": "6-digit deletion confirmation code",
+      "deleteConfirmButton": "Permanently delete account"
     }
   }
 }
