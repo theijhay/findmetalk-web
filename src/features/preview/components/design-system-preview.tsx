@@ -64,6 +64,13 @@ import {
 } from "@/features/help/fixtures";
 import { LandingScreen } from "@/features/onboarding/components/landing-screen";
 import type { LandingLegalDocId } from "@/features/onboarding/landing-meta";
+import { InstallPrompt } from "@/features/pwa/components/install-prompt";
+import {
+  INSTALL_PROMPT_ANDROID_FIXTURE,
+  INSTALL_PROMPT_BEFORE_FIRST_CALL_FIXTURE,
+  INSTALL_PROMPT_INSTALLED_FIXTURE,
+  INSTALL_PROMPT_IOS_FIXTURE,
+} from "@/features/pwa/fixtures";
 import { BlockConfirmView } from "@/features/safety/components/block-confirm-view";
 import { ReportScreen } from "@/features/safety/components/report-screen";
 import { SuspensionScreen } from "@/features/safety/components/suspension-screen";
@@ -88,6 +95,12 @@ import type {
   PhotoModerationState,
 } from "@/lib/onboarding";
 import { cn } from "@/lib/utils";
+
+type PwaPreviewScenario =
+  | "android"
+  | "ios"
+  | "before_call"
+  | "installed";
 
 type SafetyPreviewScenario =
   | "help_ng"
@@ -170,6 +183,8 @@ export function DesignSystemPreview() {
     React.useState<OnboardingPreviewScenario>("email");
   const [safetyScenario, setSafetyScenario] =
     React.useState<SafetyPreviewScenario>("help_ng");
+  const [pwaScenario, setPwaScenario] =
+    React.useState<PwaPreviewScenario>("android");
   const [shellSurface, setShellSurface] = React.useState<ShellSurface>("cloud");
 
   const onboardingScenarioConfig = React.useMemo((): {
@@ -1220,6 +1235,126 @@ export function DesignSystemPreview() {
             stretch={(value) => stretch(value, longCopy)}
           />
         ) : null}
+      </section>
+
+      {/* PWA App Icon, Splash Screens & Install Prompt (Spec 7.1 step 8, Spec 9.6) */}
+      <section
+        id="pwa-section"
+        aria-labelledby="preview-pwa-heading"
+        className="flex flex-col gap-4"
+      >
+        <div>
+          <h2 id="preview-pwa-heading" className="text-lg font-semibold text-ink">
+            {t("pwa.heading")}
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">{t("pwa.description")}</p>
+        </div>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card className="flex flex-col gap-3">
+            <h3 className="text-sm font-semibold text-ink">{t("pwa.iconsHeading")}</h3>
+            <div className="flex flex-wrap items-end gap-4">
+              {(
+                [
+                  { src: "/icons/icon-192x192.png", label: "192 any", size: 64, mask: false },
+                  { src: "/icons/icon-maskable-192x192.png", label: "192 maskable", size: 64, mask: true },
+                  { src: "/icons/apple-touch-icon.png", label: "Apple 180", size: 56, mask: false },
+                  { src: "/icons/favicon-32x32.png", label: "Favicon 32", size: 32, mask: false },
+                ] as const
+              ).map((icon) => (
+                <div key={icon.label} className="flex flex-col items-center gap-1.5">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={icon.src}
+                    alt={icon.label}
+                    width={icon.size}
+                    height={icon.size}
+                    className={cn(
+                      "border border-line shadow-[var(--shadow-card)]",
+                      icon.mask ? "rounded-full" : "rounded-[var(--radius-control)]",
+                    )}
+                  />
+                  <span className="text-xs text-ink-muted">{icon.label}</span>
+                </div>
+              ))}
+            </div>
+          </Card>
+
+          <Card className="flex flex-col gap-3">
+            <h3 className="text-sm font-semibold text-ink">{t("pwa.splashesHeading")}</h3>
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col items-center gap-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/splash/splash-light-1170x2532.png"
+                  alt="iOS light splash"
+                  width={78}
+                  height={168}
+                  className="rounded-[var(--radius-control)] border border-line shadow-[var(--shadow-card)]"
+                />
+                <span className="text-xs text-ink-muted">Light (day)</span>
+              </div>
+              <div className="flex flex-col items-center gap-1.5">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/splash/splash-dark-1170x2532.png"
+                  alt="iOS dark splash"
+                  width={78}
+                  height={168}
+                  className="rounded-[var(--radius-control)] border border-line shadow-[var(--shadow-card)]"
+                />
+                <span className="text-xs text-ink-muted">Dark (night)</span>
+              </div>
+            </div>
+          </Card>
+        </div>
+
+        <Card className="flex flex-col gap-3">
+          <span className="text-sm font-medium text-ink">{t("pwa.scenarioLabel")}</span>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["android", "scenarioAndroid"],
+                ["ios", "scenarioIos"],
+                ["before_call", "scenarioBeforeCall"],
+                ["installed", "scenarioInstalled"],
+              ] as const
+            ).map(([key, labelKey]) => (
+              <Chip
+                key={key}
+                selected={pwaScenario === key}
+                onClick={() => setPwaScenario(key)}
+              >
+                {t(`pwa.${labelKey}`)}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+
+        {pwaScenario === "before_call" ? (
+          <Card className="mx-auto w-full max-w-lg text-center">
+            <p className="text-sm text-ink-secondary">
+              {stretch(t("pwa.suppressedNotice"), longCopy)}
+            </p>
+            <InstallPrompt
+              eligibility={INSTALL_PROMPT_BEFORE_FIRST_CALL_FIXTURE}
+              stretch={(value) => stretch(value, longCopy)}
+            />
+          </Card>
+        ) : (
+          <InstallPrompt
+            key={pwaScenario}
+            eligibility={
+              pwaScenario === "ios"
+                ? INSTALL_PROMPT_IOS_FIXTURE
+                : pwaScenario === "installed"
+                  ? INSTALL_PROMPT_INSTALLED_FIXTURE
+                  : INSTALL_PROMPT_ANDROID_FIXTURE
+            }
+            showInstalledConfirmation={pwaScenario === "installed"}
+            stretch={(value) => stretch(value, longCopy)}
+          />
+        )}
       </section>
 
       {/* Ambient Time-of-Day Palettes */}

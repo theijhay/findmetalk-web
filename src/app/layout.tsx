@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import { Providers } from "@/components/providers";
 import { SITE } from "@/config/site";
 import { ServiceWorkerRegistration } from "@/features/pwa/components/service-worker-registration";
+import { IOS_SPLASH_SCREENS } from "@/lib/pwa";
 import { APPEARANCE_BOOTSTRAP_SCRIPT } from "@/lib/theme";
 
 import "./globals.css";
@@ -34,7 +35,28 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE.url),
     title: { default: SITE.name, template: `%s · ${SITE.name}` },
     description: t("description"),
-    appleWebApp: { capable: true, title: SITE.name, statusBarStyle: "default" },
+    icons: {
+      icon: [
+        { url: "/icons/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+        { url: "/icons/icon.svg", type: "image/svg+xml" },
+      ],
+      apple: [
+        {
+          url: "/icons/apple-touch-icon.png",
+          sizes: "180x180",
+          type: "image/png",
+        },
+      ],
+    },
+    appleWebApp: {
+      capable: true,
+      title: SITE.name,
+      statusBarStyle: "default",
+      startupImage: IOS_SPLASH_SCREENS.map((splash) => ({
+        url: splash.url,
+        media: splash.media,
+      })),
+    },
   };
 }
 
