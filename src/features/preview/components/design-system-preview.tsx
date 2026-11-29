@@ -87,6 +87,14 @@ import {
   STANDING_APPEAL_UPHELD_FIXTURE,
   STANDING_SUSPENDED_CAN_APPEAL_FIXTURE,
 } from "@/features/safety/fixtures";
+import { RecentsScreen } from "@/features/settings/components/recents-screen";
+import { SettingsScreen } from "@/features/settings/components/settings-screen";
+import {
+  AUDIO_DEVICES_FIXTURE,
+  PRIVACY_SETTINGS_FIXTURE,
+  RECENTS_LIST_FIXTURE,
+  SETTINGS_USER_EMAIL_FIXTURE,
+} from "@/features/settings/fixtures";
 import type {
   CallConnectionQuality,
   CallScreenPhase,
@@ -112,6 +120,17 @@ type CirclePreviewScenario =
   | "in_circle_member"
   | "in_circle_blocked"
   | "in_circle_locked";
+
+type RecentsSettingsPreviewScenario =
+  | "recents_ready"
+  | "recents_empty"
+  | "recents_hidden"
+  | "recents_loading"
+  | "settings_privacy"
+  | "settings_audio"
+  | "settings_language"
+  | "settings_account_email"
+  | "settings_account_delete";
 
 type SafetyPreviewScenario =
   | "help_ng"
@@ -196,6 +215,8 @@ export function DesignSystemPreview() {
     React.useState<SafetyPreviewScenario>("help_ng");
   const [circleScenario, setCircleScenario] =
     React.useState<CirclePreviewScenario>("in_circle_host");
+  const [recentsSettingsScenario, setRecentsSettingsScenario] =
+    React.useState<RecentsSettingsPreviewScenario>("recents_ready");
   const [shellSurface, setShellSurface] = React.useState<ShellSurface>("cloud");
 
   const onboardingScenarioConfig = React.useMemo((): {
@@ -1329,6 +1350,145 @@ export function DesignSystemPreview() {
           longCopy={longCopy}
           onBackToCloud={() => setCircleScenario("sky_clusters")}
         />
+      </section>
+
+      {/* Recents and Settings Screens (FR-RECENT-1, FR-RECENT-2, Spec 8.5, Spec 8.7) */}
+      <section
+        id="recents-settings-section"
+        aria-labelledby="preview-recents-settings-heading"
+        className="flex flex-col gap-4"
+      >
+        <div>
+          <h2 id="preview-recents-settings-heading" className="text-lg font-semibold text-ink">
+            {t("recentsSettings.heading")}
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">{t("recentsSettings.description")}</p>
+        </div>
+
+        <Card className="flex flex-col gap-3">
+          <span className="text-sm font-medium text-ink">
+            {t("recentsSettings.scenarioLabel")}
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["recents_ready", "scenarioRecentsReady"],
+                ["recents_empty", "scenarioRecentsEmpty"],
+                ["recents_hidden", "scenarioRecentsHidden"],
+                ["recents_loading", "scenarioRecentsLoading"],
+                ["settings_privacy", "scenarioSettingsPrivacy"],
+                ["settings_audio", "scenarioSettingsAudio"],
+                ["settings_language", "scenarioSettingsLanguage"],
+                ["settings_account_email", "scenarioSettingsAccountEmail"],
+                ["settings_account_delete", "scenarioSettingsAccountDelete"],
+              ] as const
+            ).map(([key, labelKey]) => (
+              <Chip
+                key={key}
+                selected={recentsSettingsScenario === key}
+                onClick={() => setRecentsSettingsScenario(key)}
+              >
+                {t(`recentsSettings.${labelKey}`)}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+
+        {recentsSettingsScenario === "recents_ready" ? (
+          <RecentsScreen
+            key="recents_ready"
+            embedded
+            items={RECENTS_LIST_FIXTURE}
+            viewerIsOpen={true}
+            dataState="ready"
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "recents_empty" ? (
+          <RecentsScreen
+            key="recents_empty"
+            embedded
+            items={[]}
+            dataState="empty"
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "recents_hidden" ? (
+          <RecentsScreen
+            key="recents_hidden"
+            embedded
+            items={[]}
+            dataState="hidden"
+            onOpenSettings={() => setRecentsSettingsScenario("settings_privacy")}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "recents_loading" ? (
+          <RecentsScreen
+            key="recents_loading"
+            embedded
+            items={[]}
+            dataState="loading"
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_privacy" ? (
+          <SettingsScreen
+            key="settings_privacy"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="privacy"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_audio" ? (
+          <SettingsScreen
+            key="settings_audio"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="audio"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_language" ? (
+          <SettingsScreen
+            key="settings_language"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="language"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_account_email" ? (
+          <SettingsScreen
+            key="settings_account_email"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="account"
+            initialEmailStep="code"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_account_delete" ? (
+          <SettingsScreen
+            key="settings_account_delete"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="account"
+            initialDeleteDialogOpen={true}
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
       </section>
 
       {/* Ambient Time-of-Day Palettes */}
