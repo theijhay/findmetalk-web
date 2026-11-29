@@ -39,6 +39,18 @@ import {
   PROFILE_VALIDATION_ERRORS_FIXTURE,
 } from "@/features/auth/fixtures";
 import { CallScreen } from "@/features/calls/components/call-screen";
+import { CircleScreen } from "@/features/circles/components/circle-screen";
+import {
+  CIRCLE_ACTIVE_HOST_FIXTURE,
+  CIRCLE_ACTIVE_MEMBER_FIXTURE,
+  CIRCLE_INVITES_FIXTURE,
+  CIRCLE_JOIN_PREVIEW_FIXTURE,
+  CIRCLE_JOIN_REQUESTS_FIXTURE,
+  CIRCLE_LOCKED_FIXTURE,
+  CIRCLE_SAFETY_ALERT_FIXTURE,
+  CIRCLE_VIEWER_USER_ID,
+  OPEN_CIRCLES_CLOUD_FIXTURE,
+} from "@/features/circles/fixtures";
 import {
   ACTIVE_CALL_RECORDED_FIXTURE,
   ACTIVE_CALL_UNRECORDED_FIXTURE,
@@ -82,6 +94,14 @@ import {
   STANDING_APPEAL_UPHELD_FIXTURE,
   STANDING_SUSPENDED_CAN_APPEAL_FIXTURE,
 } from "@/features/safety/fixtures";
+import { RecentsScreen } from "@/features/settings/components/recents-screen";
+import { SettingsScreen } from "@/features/settings/components/settings-screen";
+import {
+  AUDIO_DEVICES_FIXTURE,
+  PRIVACY_SETTINGS_FIXTURE,
+  RECENTS_LIST_FIXTURE,
+  SETTINGS_USER_EMAIL_FIXTURE,
+} from "@/features/settings/fixtures";
 import type {
   CallConnectionQuality,
   CallScreenPhase,
@@ -95,6 +115,29 @@ import type {
   PhotoModerationState,
 } from "@/lib/onboarding";
 import { cn } from "@/lib/utils";
+
+type CirclePreviewScenario =
+  | "sky_clusters"
+  | "create"
+  | "invite"
+  | "join_preview"
+  | "awaiting_approval"
+  | "unavailable"
+  | "in_circle_host"
+  | "in_circle_member"
+  | "in_circle_blocked"
+  | "in_circle_locked";
+
+type RecentsSettingsPreviewScenario =
+  | "recents_ready"
+  | "recents_empty"
+  | "recents_hidden"
+  | "recents_loading"
+  | "settings_privacy"
+  | "settings_audio"
+  | "settings_language"
+  | "settings_account_email"
+  | "settings_account_delete";
 
 type PwaPreviewScenario =
   | "android"
@@ -183,6 +226,10 @@ export function DesignSystemPreview() {
     React.useState<OnboardingPreviewScenario>("email");
   const [safetyScenario, setSafetyScenario] =
     React.useState<SafetyPreviewScenario>("help_ng");
+  const [circleScenario, setCircleScenario] =
+    React.useState<CirclePreviewScenario>("in_circle_host");
+  const [recentsSettingsScenario, setRecentsSettingsScenario] =
+    React.useState<RecentsSettingsPreviewScenario>("recents_ready");
   const [pwaScenario, setPwaScenario] =
     React.useState<PwaPreviewScenario>("android");
   const [shellSurface, setShellSurface] = React.useState<ShellSurface>("cloud");
@@ -1233,6 +1280,228 @@ export function DesignSystemPreview() {
             embedded
             standing={STANDING_APPEAL_UPHELD_FIXTURE}
             stretch={(value) => stretch(value, longCopy)}
+          />
+        ) : null}
+      </section>
+
+      {/* Circle Screens (Spec 7.8, Spec 9.8, FR-GRP-1 to FR-GRP-5, REC-2) */}
+      <section
+        id="circles-section"
+        aria-labelledby="preview-circles-heading"
+        className="flex flex-col gap-4"
+      >
+        <div>
+          <h2 id="preview-circles-heading" className="text-lg font-semibold text-ink">
+            {t("circles.heading")}
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">{t("circles.description")}</p>
+        </div>
+
+        <Card className="flex flex-col gap-3">
+          <span className="text-sm font-medium text-ink">{t("circles.scenarioLabel")}</span>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["sky_clusters", "scenarioSkyClusters"],
+                ["create", "scenarioCreate"],
+                ["invite", "scenarioInvite"],
+                ["join_preview", "scenarioJoinPreview"],
+                ["awaiting_approval", "scenarioAwaitingApproval"],
+                ["unavailable", "scenarioUnavailable"],
+                ["in_circle_host", "scenarioInCircleHost"],
+                ["in_circle_member", "scenarioInCircleMember"],
+                ["in_circle_blocked", "scenarioInCircleBlocked"],
+                ["in_circle_locked", "scenarioInCircleLocked"],
+              ] as const
+            ).map(([key, labelKey]) => (
+              <Chip
+                key={key}
+                selected={circleScenario === key}
+                onClick={() => setCircleScenario(key)}
+              >
+                {t(`circles.${labelKey}`)}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+
+        <CircleScreen
+          key={circleScenario}
+          embedded
+          phase={
+            circleScenario === "in_circle_host" ||
+            circleScenario === "in_circle_member" ||
+            circleScenario === "in_circle_blocked" ||
+            circleScenario === "in_circle_locked"
+              ? "in_circle"
+              : circleScenario
+          }
+          viewerUserId={CIRCLE_VIEWER_USER_ID}
+          openCircles={OPEN_CIRCLES_CLOUD_FIXTURE}
+          circle={
+            circleScenario === "in_circle_member"
+              ? CIRCLE_ACTIVE_MEMBER_FIXTURE
+              : circleScenario === "in_circle_locked"
+                ? CIRCLE_LOCKED_FIXTURE
+                : CIRCLE_ACTIVE_HOST_FIXTURE
+          }
+          invitePreview={CIRCLE_JOIN_PREVIEW_FIXTURE}
+          invites={CIRCLE_INVITES_FIXTURE}
+          joinRequests={
+            circleScenario === "in_circle_host"
+              ? CIRCLE_JOIN_REQUESTS_FIXTURE
+              : []
+          }
+          safetyAlert={
+            circleScenario === "in_circle_locked"
+              ? CIRCLE_SAFETY_ALERT_FIXTURE
+              : null
+          }
+          initialBlockedMemberIds={
+            circleScenario === "in_circle_blocked"
+              ? ["b7c3e9a1-5d8f-4b2c-9a4e-6f1d3c8b2a54"]
+              : []
+          }
+          longCopy={longCopy}
+          onBackToCloud={() => setCircleScenario("sky_clusters")}
+        />
+      </section>
+
+      {/* Recents and Settings Screens (FR-RECENT-1, FR-RECENT-2, Spec 8.5, Spec 8.7) */}
+      <section
+        id="recents-settings-section"
+        aria-labelledby="preview-recents-settings-heading"
+        className="flex flex-col gap-4"
+      >
+        <div>
+          <h2 id="preview-recents-settings-heading" className="text-lg font-semibold text-ink">
+            {t("recentsSettings.heading")}
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">{t("recentsSettings.description")}</p>
+        </div>
+
+        <Card className="flex flex-col gap-3">
+          <span className="text-sm font-medium text-ink">
+            {t("recentsSettings.scenarioLabel")}
+          </span>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["recents_ready", "scenarioRecentsReady"],
+                ["recents_empty", "scenarioRecentsEmpty"],
+                ["recents_hidden", "scenarioRecentsHidden"],
+                ["recents_loading", "scenarioRecentsLoading"],
+                ["settings_privacy", "scenarioSettingsPrivacy"],
+                ["settings_audio", "scenarioSettingsAudio"],
+                ["settings_language", "scenarioSettingsLanguage"],
+                ["settings_account_email", "scenarioSettingsAccountEmail"],
+                ["settings_account_delete", "scenarioSettingsAccountDelete"],
+              ] as const
+            ).map(([key, labelKey]) => (
+              <Chip
+                key={key}
+                selected={recentsSettingsScenario === key}
+                onClick={() => setRecentsSettingsScenario(key)}
+              >
+                {t(`recentsSettings.${labelKey}`)}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+
+        {recentsSettingsScenario === "recents_ready" ? (
+          <RecentsScreen
+            key="recents_ready"
+            embedded
+            items={RECENTS_LIST_FIXTURE}
+            viewerIsOpen={true}
+            dataState="ready"
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "recents_empty" ? (
+          <RecentsScreen
+            key="recents_empty"
+            embedded
+            items={[]}
+            dataState="empty"
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "recents_hidden" ? (
+          <RecentsScreen
+            key="recents_hidden"
+            embedded
+            items={[]}
+            dataState="hidden"
+            onOpenSettings={() => setRecentsSettingsScenario("settings_privacy")}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "recents_loading" ? (
+          <RecentsScreen
+            key="recents_loading"
+            embedded
+            items={[]}
+            dataState="loading"
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_privacy" ? (
+          <SettingsScreen
+            key="settings_privacy"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="privacy"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_audio" ? (
+          <SettingsScreen
+            key="settings_audio"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="audio"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_language" ? (
+          <SettingsScreen
+            key="settings_language"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="language"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_account_email" ? (
+          <SettingsScreen
+            key="settings_account_email"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="account"
+            initialEmailStep="code"
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
+          />
+        ) : null}
+        {recentsSettingsScenario === "settings_account_delete" ? (
+          <SettingsScreen
+            key="settings_account_delete"
+            embedded
+            userEmail={SETTINGS_USER_EMAIL_FIXTURE}
+            initialSection="account"
+            initialDeleteDialogOpen={true}
+            initialPrivacy={PRIVACY_SETTINGS_FIXTURE}
+            audioDevices={AUDIO_DEVICES_FIXTURE}
+            longCopy={longCopy}
           />
         ) : null}
       </section>

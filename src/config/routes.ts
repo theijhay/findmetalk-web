@@ -7,6 +7,7 @@ export const ROUTES = {
   signIn: "/sign-in",
   cloud: "/cloud",
   call: "/call",
+  circle: "/circle",
   help: "/help",
   suspended: "/suspended",
   recents: "/recents",
