@@ -422,6 +422,18 @@
       "scenarioSettingsLanguage": "Settings: Language & appearance",
       "scenarioSettingsAccountEmail": "Settings: Change email code",
       "scenarioSettingsAccountDelete": "Settings: Delete account dialog"
+    },
+    "pwa": {
+      "heading": "App icon, splash screens and install prompt",
+      "description": "Installable PWA identity (any and maskable icons, Apple touch icon, favicon, light and dark iOS splash screens) and the one-time install prompt offered only after the first successful call.",
+      "iconsHeading": "App icons (any, maskable, Apple touch, favicon)",
+      "splashesHeading": "iOS splash screens (light day sky & dark night sky)",
+      "scenarioLabel": "Install prompt state",
+      "scenarioAndroid": "Android Chrome (after 1st call)",
+      "scenarioIos": "iOS Safari instructions (after 1st call)",
+      "scenarioBeforeCall": "Before first call (suppressed)",
+      "scenarioInstalled": "Already installed (standalone)",
+      "suppressedNotice": "Install prompt is intentionally hidden until after the user completes their first successful call (Spec 7.1 step 8)."
     }
   },
   "cloud": {
@@ -1080,6 +1092,24 @@
       "sendDeleteCodeButton": "Send deletion code",
       "deleteCodeLabel": "6-digit deletion confirmation code",
       "deleteConfirmButton": "Permanently delete account"
+    }
+  },
+  "pwa": {
+    "regionLabel": "Install {appName}",
+    "iconAlt": "{appName} app icon",
+    "title": "Add {appName} to your home screen",
+    "subtitle": "Open the cloud in one tap with a calm full-screen view and quicker return whenever you want to talk.",
+    "installButton": "Install {appName}",
+    "dismissButton": "Not now",
+    "onceNote": "We only ask this once after your first call.",
+    "installedTitle": "{appName} is installed",
+    "installedBody": "You can open the cloud straight from your home screen anytime.",
+    "ios": {
+      "heading": "How to add on iPhone or iPad Safari",
+      "step1": "Tap the Share button in Safari's toolbar.",
+      "step2": "Scroll down and tap Add to Home Screen.",
+      "step3": "Tap Add in the top right corner.",
+      "gotItButton": "Got it"
     }
   }
 }
