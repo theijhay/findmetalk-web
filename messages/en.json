@@ -89,6 +89,10 @@
       "already_exists": "An appeal has already been submitted for this action.",
       "closed": "This appeal has already been decided.",
       "same_moderator": "Another moderator must review this appeal."
+    },
+    "circle": {
+      "unavailable": "Can't join this circle right now.",
+      "invite_invalid": "This invite link or code is no longer valid."
     }
   },
   "common": {
@@ -389,6 +393,21 @@
       "scenarioAppealReviewing": "Appeal status: reviewing",
       "scenarioAppealOverturned": "Appeal status: overturned (restored)",
       "scenarioAppealUpheld": "Appeal status: upheld (banned)"
+    },
+    "circles": {
+      "heading": "Circle screens (group voice calls)",
+      "description": "Create open or private circles, manage invite links and codes, preview who is inside with the recording notice, view open circle clusters in the sky, and use in-circle orb rings with always-visible safety and host controls.",
+      "scenarioLabel": "Circle state",
+      "scenarioSkyClusters": "Open circles in the sky (orb clusters)",
+      "scenarioCreate": "Create open or private circle",
+      "scenarioInvite": "Private invite link, code & revoke",
+      "scenarioJoinPreview": "Join preview + recording notice",
+      "scenarioAwaitingApproval": "Waiting for host approval",
+      "scenarioUnavailable": "Neutral Can't join this circle",
+      "scenarioInCircleHost": "In circle (host view + join requests)",
+      "scenarioInCircleMember": "In circle (member view)",
+      "scenarioInCircleBlocked": "Blocked member inside circle",
+      "scenarioInCircleLocked": "Locked circle + host safety alert"
     },
     "recentsSettings": {
       "heading": "Recents and settings screens",
@@ -835,6 +854,128 @@
         }
       },
       "signOutButton": "Sign out"
+    }
+  },
+  "circles": {
+    "backToCloud": "Back to the cloud",
+    "startCircleButton": "Start a Circle",
+    "askToJoinButton": "Ask to join",
+    "untitledOpen": "Open Circle",
+    "untitledPrivate": "Private Circle",
+    "clusterMeta": "{language} · {count} of {max} people",
+    "clustersRegionLabel": "Open Circles in the cloud",
+    "clustersHeading": "Open Circles in the sky",
+    "clustersSubtitle": "Tap a cluster of orbs to see who is talking and ask the host to join.",
+    "emptyClustersTitle": "No open Circles right now",
+    "emptyClustersBody": "You can start an open or private Circle whenever you like.",
+    "types": {
+      "open": "Open Circle",
+      "private": "Private Circle"
+    },
+    "create": {
+      "title": "Start a Circle",
+      "subtitle": "Small voice conversations for 3 or more people. Voice only, no text chat.",
+      "typeLabel": "Who can find this Circle?",
+      "openHint": "Open Circles appear in the cloud as a cluster of orbs. Anyone open can ask to join, and you approve each person.",
+      "privateHint": "Private Circles never appear in the cloud or search. People join only with an invite link or code you share.",
+      "titleLabel": "Circle title (optional)",
+      "titlePlaceholder": "Late night study break",
+      "titleHint": "Optional, up to {max} characters.",
+      "titleTooLong": "Please keep the Circle title under {max} characters.",
+      "languageLabel": "Main language",
+      "submitButton": "Start Circle"
+    },
+    "invite": {
+      "title": "Invite people to {title}",
+      "subtitle": "Share a link or code with people you want to invite. You can set an expiry, limit uses, or revoke it anytime.",
+      "expiryLabel": "Link expiry",
+      "expiry24h": "24 hours",
+      "expiry72h": "72 hours",
+      "expiryNone": "No expiry",
+      "maxUsesLabel": "Maximum uses",
+      "maxUsesCount": "Up to {count} people",
+      "maxUsesUnlimited": "No use limit",
+      "generateButton": "Create new invite link",
+      "codeLabel": "Code: {code}",
+      "savedInviteLabel": "Active invite link",
+      "statusActive": "Active",
+      "statusRevoked": "Revoked",
+      "usesLimited": "{uses} of {max} uses",
+      "usesUnlimited": "{uses} uses (no limit)",
+      "copyLinkButton": "Copy link",
+      "copyCodeButton": "Copy code",
+      "copiedButton": "Copied",
+      "revokeButton": "Revoke"
+    },
+    "joinPreview": {
+      "memberCount": "{count} people currently in this Circle",
+      "whoIsHere": "Who is in this Circle",
+      "recordingHeading": "Recording notice",
+      "recordingNotice": "Audio in this Circle may be recorded server-side for safety moderation only and deleted automatically after the retention window unless attached to a report.",
+      "joinButton": "Join Circle"
+    },
+    "awaitingApproval": {
+      "title": "Waiting for the host",
+      "body": "We let the host know you asked to join. You will connect by voice as soon as they approve.",
+      "withdrawButton": "Cancel request"
+    },
+    "unavailable": {
+      "title": "Can't join this circle",
+      "body": "This Circle is not available to join right now. Head back to the cloud to find another conversation."
+    },
+    "inCircle": {
+      "regionLabel": "Active voice Circle",
+      "ringAriaLabel": "Circle members arranged around the centre",
+      "capacityLabel": "{count} of {max} people in this Circle",
+      "lockedBadge": "Locked",
+      "hostTag": "Host",
+      "mutedTag": "Muted",
+      "speakingTag": "Speaking",
+      "listeningTag": "Listening",
+      "memberOrbAria": "{name}, {state}",
+      "controlsLabel": "Circle call and safety controls",
+      "muteButton": "Mute",
+      "unmuteButton": "Unmute",
+      "leaveButton": "Leave",
+      "reportButton": "Report",
+      "blockButton": "Block",
+      "blockedInCircleTitle": "Member muted for you",
+      "blockedInCircleBody": "Their audio is no longer delivered to you and the host has been alerted. You can stay or leave the Circle now."
+    },
+    "host": {
+      "heading": "Host controls",
+      "subtitle": "Keep this Circle calm and welcoming. If you leave, the host role passes to the longest-present member.",
+      "lockButton": "Lock Circle",
+      "unlockButton": "Unlock Circle",
+      "invitesButton": "Manage invites",
+      "closeCircleButton": "Close Circle",
+      "joinRequestsHeading": "People asking to join",
+      "approveButton": "Approve",
+      "declineButton": "Skip",
+      "membersHeading": "Members",
+      "muteMemberButton": "Mute",
+      "removeMemberButton": "Remove",
+      "memberFallback": "A member",
+      "safetyAlertTitle": "Safety notice for host",
+      "safetyAlertBody": "A block was placed involving {name} inside this Circle. You can mute or remove them, or close the Circle.",
+      "closeConfirmTitle": "Close this Circle for everyone?",
+      "closeConfirmDescription": "Ending the Circle disconnects all members calmly.",
+      "closeConfirmBody": "Everyone currently in this Circle will return to the cloud."
+    },
+    "blockMemberDialog": {
+      "title": "Block someone in this Circle?",
+      "description": "Blocking mutes them for you immediately and alerts the host without naming you.",
+      "body": "You will not be able to join future Circles together or see each other in the cloud.",
+      "confirmButton": "Block and mute for me"
+    },
+    "reportMemberSheet": {
+      "title": "Report a member in this Circle",
+      "description": "Reports include this Circle's metadata and member list for human moderation review.",
+      "whoLabel": "Who are you reporting?"
+    },
+    "ended": {
+      "title": "You left the Circle",
+      "body": "Whenever you are ready, you can head back to the cloud."
     }
   },
   "recents": {

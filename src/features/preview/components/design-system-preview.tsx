@@ -39,6 +39,18 @@ import {
   PROFILE_VALIDATION_ERRORS_FIXTURE,
 } from "@/features/auth/fixtures";
 import { CallScreen } from "@/features/calls/components/call-screen";
+import { CircleScreen } from "@/features/circles/components/circle-screen";
+import {
+  CIRCLE_ACTIVE_HOST_FIXTURE,
+  CIRCLE_ACTIVE_MEMBER_FIXTURE,
+  CIRCLE_INVITES_FIXTURE,
+  CIRCLE_JOIN_PREVIEW_FIXTURE,
+  CIRCLE_JOIN_REQUESTS_FIXTURE,
+  CIRCLE_LOCKED_FIXTURE,
+  CIRCLE_SAFETY_ALERT_FIXTURE,
+  CIRCLE_VIEWER_USER_ID,
+  OPEN_CIRCLES_CLOUD_FIXTURE,
+} from "@/features/circles/fixtures";
 import {
   ACTIVE_CALL_RECORDED_FIXTURE,
   ACTIVE_CALL_UNRECORDED_FIXTURE,
@@ -96,6 +108,18 @@ import type {
   PhotoModerationState,
 } from "@/lib/onboarding";
 import { cn } from "@/lib/utils";
+
+type CirclePreviewScenario =
+  | "sky_clusters"
+  | "create"
+  | "invite"
+  | "join_preview"
+  | "awaiting_approval"
+  | "unavailable"
+  | "in_circle_host"
+  | "in_circle_member"
+  | "in_circle_blocked"
+  | "in_circle_locked";
 
 type RecentsSettingsPreviewScenario =
   | "recents_ready"
@@ -189,6 +213,8 @@ export function DesignSystemPreview() {
     React.useState<OnboardingPreviewScenario>("email");
   const [safetyScenario, setSafetyScenario] =
     React.useState<SafetyPreviewScenario>("help_ng");
+  const [circleScenario, setCircleScenario] =
+    React.useState<CirclePreviewScenario>("in_circle_host");
   const [recentsSettingsScenario, setRecentsSettingsScenario] =
     React.useState<RecentsSettingsPreviewScenario>("recents_ready");
   const [shellSurface, setShellSurface] = React.useState<ShellSurface>("cloud");
@@ -1241,6 +1267,89 @@ export function DesignSystemPreview() {
             stretch={(value) => stretch(value, longCopy)}
           />
         ) : null}
+      </section>
+
+      {/* Circle Screens (Spec 7.8, Spec 9.8, FR-GRP-1 to FR-GRP-5, REC-2) */}
+      <section
+        id="circles-section"
+        aria-labelledby="preview-circles-heading"
+        className="flex flex-col gap-4"
+      >
+        <div>
+          <h2 id="preview-circles-heading" className="text-lg font-semibold text-ink">
+            {t("circles.heading")}
+          </h2>
+          <p className="mt-1 text-sm text-ink-secondary">{t("circles.description")}</p>
+        </div>
+
+        <Card className="flex flex-col gap-3">
+          <span className="text-sm font-medium text-ink">{t("circles.scenarioLabel")}</span>
+          <div className="flex flex-wrap gap-2">
+            {(
+              [
+                ["sky_clusters", "scenarioSkyClusters"],
+                ["create", "scenarioCreate"],
+                ["invite", "scenarioInvite"],
+                ["join_preview", "scenarioJoinPreview"],
+                ["awaiting_approval", "scenarioAwaitingApproval"],
+                ["unavailable", "scenarioUnavailable"],
+                ["in_circle_host", "scenarioInCircleHost"],
+                ["in_circle_member", "scenarioInCircleMember"],
+                ["in_circle_blocked", "scenarioInCircleBlocked"],
+                ["in_circle_locked", "scenarioInCircleLocked"],
+              ] as const
+            ).map(([key, labelKey]) => (
+              <Chip
+                key={key}
+                selected={circleScenario === key}
+                onClick={() => setCircleScenario(key)}
+              >
+                {t(`circles.${labelKey}`)}
+              </Chip>
+            ))}
+          </div>
+        </Card>
+
+        <CircleScreen
+          key={circleScenario}
+          embedded
+          phase={
+            circleScenario === "in_circle_host" ||
+            circleScenario === "in_circle_member" ||
+            circleScenario === "in_circle_blocked" ||
+            circleScenario === "in_circle_locked"
+              ? "in_circle"
+              : circleScenario
+          }
+          viewerUserId={CIRCLE_VIEWER_USER_ID}
+          openCircles={OPEN_CIRCLES_CLOUD_FIXTURE}
+          circle={
+            circleScenario === "in_circle_member"
+              ? CIRCLE_ACTIVE_MEMBER_FIXTURE
+              : circleScenario === "in_circle_locked"
+                ? CIRCLE_LOCKED_FIXTURE
+                : CIRCLE_ACTIVE_HOST_FIXTURE
+          }
+          invitePreview={CIRCLE_JOIN_PREVIEW_FIXTURE}
+          invites={CIRCLE_INVITES_FIXTURE}
+          joinRequests={
+            circleScenario === "in_circle_host"
+              ? CIRCLE_JOIN_REQUESTS_FIXTURE
+              : []
+          }
+          safetyAlert={
+            circleScenario === "in_circle_locked"
+              ? CIRCLE_SAFETY_ALERT_FIXTURE
+              : null
+          }
+          initialBlockedMemberIds={
+            circleScenario === "in_circle_blocked"
+              ? ["b7c3e9a1-5d8f-4b2c-9a4e-6f1d3c8b2a54"]
+              : []
+          }
+          longCopy={longCopy}
+          onBackToCloud={() => setCircleScenario("sky_clusters")}
+        />
       </section>
 
       {/* Recents and Settings Screens (FR-RECENT-1, FR-RECENT-2, Spec 8.5, Spec 8.7) */}
