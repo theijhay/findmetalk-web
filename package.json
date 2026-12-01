@@ -37,7 +37,7 @@
     "eslint": "9.39.5",
     "eslint-config-next": "16.4.6",
     "json-schema-to-typescript": "16.0.0",
-    "openapi-typescript": "7.10.1",
+    "openapi-typescript": "7.13.0",
     "tailwindcss": "4.3.3",
     "typescript": "5.9.3"
   }
